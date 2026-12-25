@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { ArrowDownRight, Plus, Quote } from "lucide-react"
-import { ENDORSEMENTS_PLACEHOLDER, FAQ_ITEMS } from "@/lib/portfolio-data"
+import { ENDORSEMENTS, FAQ_ITEMS } from "@/lib/portfolio-data"
 import { ease, spring, viewportOnce } from "@/lib/motion"
 import { cn } from "@/lib/utils"
 
@@ -156,8 +156,8 @@ export default function FaqEndorsementsSection() {
           </div>
         </div>
 
-        {/* Part B — Honest Clearly-Marked Endorsements Placeholder */}
-        {ENDORSEMENTS_PLACEHOLDER.enabled && (
+        {/* Part B — Academic Mentor & Project Team Endorsements */}
+        {ENDORSEMENTS.length > 0 && (
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -166,52 +166,72 @@ export default function FaqEndorsementsSection() {
               duration: prefersReducedMotion ? 0 : 0.5,
               ease: ease.editorial,
             }}
-            className="mt-20 rounded-2xl border border-dashed border-[var(--accent-secondary)]/35 bg-[var(--bg-surface)]/55 [.light_&]:bg-[var(--bg-surface)]/85 [.light_&]:shadow-[0_12px_32px_rgba(11,19,17,0.05)] p-6 sm:p-8 lg:p-10"
+            className="mt-24 pt-16 border-t border-[var(--border-subtle)]"
           >
-            <div className="flex flex-col gap-3 max-w-3xl">
-              <span className="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[var(--accent-secondary)]/12 border border-[var(--accent-secondary)]/35 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--accent-secondary)]">
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full bg-[var(--accent-secondary)]"
-                />
-                {ENDORSEMENTS_PLACEHOLDER.label}
-              </span>
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs tracking-[0.2em] uppercase text-[var(--accent-primary)] mb-3.5">
+                  // Endorsements
+                </p>
+                <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] leading-[1.08] text-[var(--text-primary)]">
+                  Mentor &amp; Team{" "}
+                  <span className="font-serif italic font-normal text-[var(--text-primary)] serif-luminance">
+                    Recommendations
+                  </span>
+                </h3>
+              </div>
 
-              <h3 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[var(--text-primary)] mt-1">
-                {ENDORSEMENTS_PLACEHOLDER.heading}
-              </h3>
-
-              <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
-                {ENDORSEMENTS_PLACEHOLDER.note}
+              <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--text-secondary)] max-w-md lg:text-right">
+                Direct feedback from academic mentorship and cross-functional
+                university engineering teams.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
-              {ENDORSEMENTS_PLACEHOLDER.slots.map((slot) => (
-                <div
-                  key={slot.role}
-                  className="rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--bg-deep)]/60 [.light_&]:bg-[var(--bg-elevated)]/55 p-6 flex flex-col justify-between gap-6"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {ENDORSEMENTS.map((item) => (
+                <article
+                  key={item.id}
+                  className="group relative rounded-2xl border border-[var(--border-subtle)] hover:border-[var(--border-accent)] bg-[var(--bg-surface)]/80 [.light_&]:bg-[var(--bg-surface)] p-7 sm:p-8 flex flex-col justify-between gap-7 transition-colors duration-300 shadow-[0_18px_48px_rgba(0,0,0,0.32),inset_0_1px_0_rgba(240,244,242,0.04)] [.light_&]:shadow-[0_14px_36px_rgba(11,19,17,0.06)]"
                 >
-                  <div className="flex flex-col gap-3">
-                    <Quote
-                      className="w-5 h-5 text-[var(--accent-secondary)]/55"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                    <p className="font-mono text-xs sm:text-[13px] leading-relaxed text-[var(--text-muted)]">
-                      {slot.prompt}
-                    </p>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent-primary)]/40 to-transparent opacity-60 group-hover:opacity-100 transition-opacity"
+                  />
+
+                  <div className="flex flex-col gap-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="w-10 h-10 rounded-xl bg-[var(--accent-deep)]/45 border border-[var(--border-accent)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
+                        <Quote
+                          className="w-4 h-4"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </span>
+
+                      <span className="px-2.5 py-1 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-subtle)] font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-secondary)] text-right">
+                        {item.context}
+                      </span>
+                    </div>
+
+                    <blockquote className="text-[15px] sm:text-base leading-[1.72] text-[var(--text-primary)]/92">
+                      &ldquo;{item.quote}&rdquo;
+                    </blockquote>
                   </div>
 
-                  <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                    <span className="text-sm font-medium text-[var(--text-primary)]">
-                      {slot.role}
-                    </span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
-                      {slot.org}
+                  <div className="pt-5 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                      <p className="text-base font-semibold text-[var(--text-primary)] tracking-[-0.01em]">
+                        {item.name}
+                      </p>
+                      <p className="text-xs sm:text-[13px] text-[var(--text-secondary)] mt-0.5">
+                        {item.role}
+                      </p>
+                    </div>
+                    <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent-primary)]">
+                      {item.organization}
                     </span>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </motion.div>

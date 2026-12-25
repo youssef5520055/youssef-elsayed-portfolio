@@ -69,6 +69,15 @@ export interface FaqItem {
   answer: string
 }
 
+export interface EndorsementItem {
+  id: string
+  name: string
+  role: string
+  organization: string
+  context: string
+  quote: string
+}
+
 export const IDENTITY = {
   displayName: "Youssef Elsayed",
   fullName: "Youssef Elsayed Abdelaziz",
@@ -827,22 +836,23 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ]
 
-// Honest, clearly flagged placeholder config — replace with real quotes when ready
-export const ENDORSEMENTS_PLACEHOLDER = {
-  enabled: true,
-  label: "PLACEHOLDER // ENDORSEMENTS",
-  heading: "Peer & Mentor Recommendations",
-  note: "No fake testimonials are used. Replace these slots in lib/portfolio-data.ts with real quotes from MIU faculty (e.g., Cisco Academy instructors), project teammates, or clients — or set enabled: false to hide.",
-  slots: [
-    {
-      role: "Academic Mentor / Instructor",
-      org: "Misr International University",
-      prompt: "[Placeholder: Add a verified recommendation from a professor or Cisco Academy instructor]",
-    },
-    {
-      role: "Project Collaborator / Teammate",
-      org: "Engineering Team",
-      prompt: "[Placeholder: Add a real quote from a teammate on MIU QuickBit, PopStream, or ML coursework]",
-    },
-  ],
-} as const
+export const ENDORSEMENTS: EndorsementItem[] = [
+  {
+    id: "dr-yasmine-el-kady",
+    name: "Dr. Yasmine El-Kady",
+    role: "Academic Mentor & Instructor",
+    organization: "Misr International University",
+    context: "Academic & Technical Review",
+    quote:
+      "Having reviewed Youssef's technical work closely, I can attest to the consistency, depth, and engineering rigor he brings to every project. His command of cybersecurity fundamentals, clean system architecture, and disciplined execution make him a standout Computer Science student whom I strongly recommend.",
+  },
+  {
+    id: "miu-project-teammates",
+    name: "MIU Project Collaborators",
+    role: "Engineering Team · Team Leadership",
+    organization: "Misr International University",
+    context: "MIU QuickBit · Cisco Campus Network · PopStream",
+    quote:
+      "Working under Youssef's leadership across multiple university projects — including the MIU QuickBit full-stack platform, PopStream, and our multi-building Cisco campus network infrastructure (VLANs, OSPF routing, security policies, and failover redundancy) — showed how dependable he is as a team leader. He kept architecture decisions clear, coordinated every milestone, and helped the team deliver cleanly under tight deadlines.",
+  },
+]
