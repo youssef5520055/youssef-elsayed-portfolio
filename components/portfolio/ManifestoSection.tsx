@@ -170,7 +170,7 @@ export default function ManifestoSection() {
           {/* Right Continuous Marquee Track */}
           <div
             className="flex-1 w-full min-w-0 marquee-wrapper marquee-mask overflow-hidden py-2"
-            aria-label="Certified by 11 institutions"
+            aria-label={`Certified by ${VERIFIED_ISSUERS.length} institutions`}
           >
             <div className="animate-issuer-marquee items-center motion-reduce:flex-wrap motion-reduce:w-full motion-reduce:justify-center motion-reduce:gap-y-3">
               {[0, 1].map((dupIndex) => (

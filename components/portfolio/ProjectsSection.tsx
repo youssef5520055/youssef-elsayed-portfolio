@@ -8,7 +8,6 @@ import {
   ArrowUpRight,
   Github,
   Layers,
-  Terminal,
 } from "lucide-react"
 import {
   FEATURED_PROJECTS,
@@ -1169,7 +1168,7 @@ export default function ProjectsSection() {
                 </span>
                 <span className="text-[var(--border-strong)] mx-1">|</span>
                 <span className="text-[var(--text-secondary)] tracking-wider">
-                  {activeProject.code}
+                  {activeProject.category}
                 </span>
               </div>
 
@@ -1216,9 +1215,6 @@ export default function ProjectsSection() {
                     )}
                   >
                     <span className="font-semibold">{formatIndex(idx)}</span>
-                    <span className="text-[9px] text-[var(--text-muted)]">
-                      {project.code.replace("ID: PRJ_", "")}
-                    </span>
                   </button>
                 )
               })}
@@ -1324,7 +1320,7 @@ export default function ProjectsSection() {
                                   : "text-[var(--text-muted)] group-hover:text-[var(--text-secondary)]"
                               )}
                             >
-                              {project.code}
+                              {project.category}
                             </span>
                             <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
                               {formatIndex(idx)}
@@ -1382,15 +1378,6 @@ export default function ProjectsSection() {
                     {/* Top Visual Stage with Bespoke SVG Schematic */}
                     <div className="relative aspect-[16/10] sm:aspect-[16/9] bg-[#070B0E] border-b border-[var(--border-subtle)] overflow-hidden">
                       <ProjectSchematic type={activeProject.visualType} />
-
-                      {/* Top-left ID badge */}
-                      <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 inline-flex items-center gap-2 rounded-md bg-[var(--bg-surface)]/88 backdrop-blur-md border border-[var(--border-strong)] px-3 py-1 font-mono text-[11px] tracking-[0.14em] text-[var(--text-primary)]">
-                        <Terminal
-                          className="w-3 h-3 text-[var(--accent-primary)]"
-                          aria-hidden="true"
-                        />
-                        {activeProject.code}
-                      </div>
 
                       {/* Top-right Live Category Pill */}
                       <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 inline-flex items-center gap-2 rounded-full bg-[var(--bg-surface)]/88 backdrop-blur-md border border-[var(--border-strong)] px-3 py-1 font-mono text-[11px] tracking-[0.08em] text-[var(--text-primary)]">
@@ -1591,7 +1578,7 @@ export default function ProjectsSection() {
                 >
                   <div className="flex items-center justify-between gap-3 mb-5">
                     <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] transition-colors">
-                      {project.code}
+                      {project.category}
                     </span>
                     <a
                       href={project.github}

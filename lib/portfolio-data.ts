@@ -1,6 +1,5 @@
 export interface ProjectItem {
   id: string
-  code: string
   title: string
   subtitle: string
   category: "Security & Infra" | "AI & ML" | "Software & Web" | "Systems & Hardware"
@@ -54,7 +53,7 @@ export interface CertificationItem {
   id: string
   name: string
   issuer: string
-  category: "Security" | "Cloud & Linux" | "Networking" | "AI & Professional"
+  category: "Security" | "Cloud & Linux" | "Networking" | "Soft Skills"
   date: string
   credentialId?: string
   verifyUrl?: string
@@ -103,7 +102,7 @@ export const IDENTITY = {
     "Computer Science student passionate about building secure and intelligent systems.",
   aboutParagraphs: [
     "I'm a Freshman Computer Science student at Misr International University, specializing in Cybersecurity and Network Security. I'm deeply passionate about Linux system administration, network security, secure software development, and the integration of machine learning into complex architectures.",
-    "My engineering approach focuses on building resilient web applications, deploying secure Linux server infrastructures, and developing AI-based solutions — while bringing a graphic designer's eye for clarity and polish. I'm certified by Cisco, ISC2, AWS Academy, Red Hat, IBM, and Google, and I continuously apply modern security protocols to real-world software challenges.",
+    "My engineering approach focuses on building resilient web applications, deploying secure Linux server infrastructures, and developing AI-based solutions — while bringing a graphic designer's eye for clarity and polish. I'm certified by Cisco, ISC2, AWS Academy, Fortinet, Red Hat, IBM, and Google, and I continuously apply modern security protocols to real-world software challenges.",
   ],
   education: {
     degree: "B.Sc. Computer Science",
@@ -119,16 +118,16 @@ export const IDENTITY = {
 
 export const VERIFIED_ISSUERS = [
   "Cisco Networking Academy",
-  "ISC2",
+  "Fortinet Training Institute",
   "AWS Academy",
   "Red Hat",
-  "IBM SkillsBuild",
+  "ISC2",
   "Google / Coursera",
   "OPSWAT Academy",
+  "IBM SkillsBuild",
   "Huawei ICT Academy",
   "Udemy",
   "LinkedIn Learning",
-  "Edraak",
 ] as const
 
 export const FOCUS_PILLARS: CapabilityPillar[] = [
@@ -167,7 +166,6 @@ export const FOCUS_PILLARS: CapabilityPillar[] = [
 export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: "miu-campus-network",
-    code: "ID: PRJ_100",
     title: "MIU Campus Network Infrastructure",
     subtitle: "Enterprise Networking / Security Architecture",
     category: "Security & Infra",
@@ -188,7 +186,6 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "app-voice-detection",
-    code: "ID: PRJ_101",
     title: "App Voice Detection",
     subtitle: "AI / Audio Processing",
     category: "AI & ML",
@@ -209,7 +206,6 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "customer-retention-prediction",
-    code: "ID: PRJ_102",
     title: "Customer Retention Prediction",
     subtitle: "Machine Learning / Data Science",
     category: "AI & ML",
@@ -230,7 +226,6 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "linux-server-deployment",
-    code: "ID: PRJ_103",
     title: "Linux Server Infrastructure Deployment",
     subtitle: "System Administration / Cybersecurity",
     category: "Security & Infra",
@@ -251,7 +246,6 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
   },
   {
     id: "personal-portfolio-system",
-    code: "ID: PRJ_104",
     title: "Personal Portfolio System",
     subtitle: "Full-Stack Design Engineering",
     category: "Software & Web",
@@ -275,7 +269,6 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
 export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   {
     id: "popstream",
-    code: "ID: PRJ_201",
     title: "PopStream",
     subtitle: "Full-Stack Web Platform",
     category: "Software & Web",
@@ -288,7 +281,6 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   },
   {
     id: "phone-stock-market",
-    code: "ID: PRJ_202",
     title: "Phone Stock Market",
     subtitle: "Object-Oriented Systems",
     category: "Systems & Hardware",
@@ -301,7 +293,6 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   },
   {
     id: "billing-management-system",
-    code: "ID: PRJ_203",
     title: "Billing Management System",
     subtitle: "Java Desktop Application",
     category: "Software & Web",
@@ -314,7 +305,6 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   },
   {
     id: "miu-quickbit",
-    code: "ID: PRJ_204",
     title: "MIU QuickBit",
     subtitle: "Campus Food Ordering Web App",
     category: "Software & Web",
@@ -327,7 +317,6 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   },
   {
     id: "tourism-platform",
-    code: "ID: PRJ_205",
     title: "Tourism Platform",
     subtitle: "Destination Discovery UI",
     category: "Software & Web",
@@ -340,7 +329,6 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   },
   {
     id: "plastiq",
-    code: "ID: PRJ_206",
     title: "Plastiq",
     subtitle: "Product Catalog Experience",
     category: "Software & Web",
@@ -353,7 +341,6 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   },
   {
     id: "student-grades-management",
-    code: "ID: PRJ_207",
     title: "Student Grades Management",
     subtitle: "Algorithms & Data Structures",
     category: "Systems & Hardware",
@@ -366,7 +353,6 @@ export const ADDITIONAL_PROJECTS: ProjectItem[] = [
   },
   {
     id: "16-bit-adder-twos-complement",
-    code: "ID: PRJ_208",
     title: "16-bit Adder & Two's Complement",
     subtitle: "Digital Logic & Hardware Design",
     category: "Systems & Hardware",
@@ -551,40 +537,44 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
 ]
 
-export const EXPERIENCE_ITEMS: ExperienceItem[] = [
-  {
-    id: "miu-cs",
-    type: "education",
-    period: "Freshman · Present",
-    title: "B.Sc. in Computer Science (Freshman)",
-    organization: "Misr International University (MIU)",
-    location: "Cairo, Egypt",
-    summary:
-      "Undergraduate specialization in Cybersecurity & Network Security. Combining rigorous computer science fundamentals (C++ OOP, data structures, algorithms, digital logic, databases) with enterprise networking via Cisco Networking Academy at MIU.",
-    highlights: [
-      "Architected a 5,000+ user multi-building campus network topology with VLANs, OSPF, and redundancy",
-      "Built full-stack university platforms (MIU QuickBit, PopStream) and multi-model ML churn pipelines",
-    ],
-    tags: ["Cybersecurity Specialization", "Cisco Academy @ MIU", "Systems & AI", "Freshman"],
-  },
-  {
-    id: "self-directed-sec-cloud",
-    type: "trajectory",
-    period: "2024 – Present",
-    title: "Independent Security, Cloud & Full-Stack Engineering",
-    organization: "Hands-On Labs, Open-Source & Industry Credentials",
-    location: "Obour City, Cairo, Egypt",
-    summary:
-      "Intensive self-directed engineering across offensive/defensive security, Red Hat & Ubuntu server hardening, AWS cloud architecture, Kubernetes security, and design-engineered web applications — validated by 21 verified certificates across 11 issuers.",
-    highlights: [
-      "Completed 60-hour AWS Academy Cloud Architecting & 40-hour Red Hat RH124 Ver. 10 tracks",
-      "Earned ISC2 CC Certified in Cybersecurity (all 5 domains), Cisco Ethical Hacker, CCNA Intro, Google Cybersecurity, and OPSWAT ICIP",
-    ],
-    tags: ["SecOps & Pentesting", "AWS & Red Hat", "Kubernetes Security", "Design Engineering"],
-  },
-]
-
 export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    id: "cisco-network-security",
+    name: "Network Security",
+    issuer: "Cisco Networking Academy",
+    category: "Security",
+    date: "Dec 2026",
+    assetPath:
+      "/certificates/CISCO/network security/NetworkSecurityUpdate20261225-21-np6lzs.pdf",
+    assetType: "pdf",
+    featured: true,
+    note: "Cisco ASA & IOS Firewalls, AAA, ACLs, IPsec VPN & Zone-Based Policy Firewall",
+  },
+  {
+    id: "fortinet-fortios-admin",
+    name: "FortiOS 7.6 Administrator — Lessons",
+    issuer: "Fortinet Training Institute",
+    category: "Security",
+    date: "Dec 2026 · 13 hrs",
+    credentialId: "2221600975YE",
+    assetPath: "/certificates/fortinet/2221600975YE.pdf",
+    assetType: "pdf",
+    featured: true,
+    note: "ISC2 CPE Credit · CISSP Domain: Security Operations",
+  },
+  {
+    id: "aws-cloud-security-foundations",
+    name: "AWS Academy Graduate — Cloud Security Foundations",
+    issuer: "AWS Academy",
+    category: "Security",
+    date: "Dec 2026 · 20 hrs",
+    credentialId: "3X5tsZD2",
+    verifyUrl: "https://www.credly.com/go/3X5tsZD2",
+    assetPath:
+      "/certificates/AMAZON AWS/AWS_Academy_Graduate___Cloud_Security_Foundations___Training_Badge_Badge20261215-20-lxkl8r.pdf",
+    assetType: "pdf",
+    featured: true,
+  },
   {
     id: "aws-cloud-architecting",
     name: "AWS Academy Graduate — Cloud Architecting",
@@ -669,7 +659,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     verifyUrl: "https://coursera.org/verify/ZW3R6BDVMNZZ",
     assetPath: "/certificates/coursera/GOOGLE/Cybersecurity/Coursera ZW3R6BDVMNZZ.pdf",
     assetType: "pdf",
-    featured: true,
   },
   {
     id: "opswat-icip",
@@ -681,7 +670,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     verifyUrl: "https://learn.opswatacademy.com/certificate/odijYszRSQ",
     assetPath: "/certificates/others/introduction_to_cip.png",
     assetType: "image",
-    featured: true,
   },
   {
     id: "ibm-cybersecurity-fundamentals",
@@ -693,7 +681,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     verifyUrl: "https://www.credly.com/badges/01be4d01-2d5d-401b-a7d7-59a68982d6e4",
     assetPath: "/certificates/IMB CERTIFICATES/cybersecurity/IBMDesign20260423-32-s1bkvx.pdf",
     assetType: "pdf",
-    featured: true,
   },
   {
     id: "huawei-computer-networks",
@@ -704,7 +691,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     credentialId: "ICT20260104001166",
     assetPath: "/certificates/هواوي/photo.png",
     assetType: "image",
-    featured: true,
   },
   {
     id: "ibm-cloud-computing",
@@ -717,51 +703,10 @@ export const CERTIFICATIONS: CertificationItem[] = [
     assetType: "image",
   },
   {
-    id: "cisco-intro-cyber",
-    name: "Introduction to Cybersecurity",
-    issuer: "Cisco Networking Academy",
-    category: "Security",
-    date: "Jan 2025",
-    credentialId: "eec9866e-c1e3",
-    assetPath:
-      "/certificates/CISCO/Introduction to cybersecurity/Introduction_to_Cybersecurity_Badge20250112-26-st37nf.pdf",
-    assetType: "pdf",
-  },
-  {
-    id: "ibm-and-cybersecurity",
-    name: "IBM and Cybersecurity",
-    issuer: "IBM SkillsBuild",
-    category: "Security",
-    date: "Jan 2025",
-    credentialId: "ILB-ZKDDZKYVXYEX1KVN",
-    assetPath: "/certificates/others/IBM.pdf",
-    assetType: "pdf",
-  },
-  {
-    id: "ibm-it-fundamentals",
-    name: "Information Technology Fundamentals",
-    issuer: "IBM SkillsBuild",
-    category: "Cloud & Linux",
-    date: "Verified Badge",
-    assetPath:
-      "/certificates/IMB CERTIFICATES/information-technology-fundamentals/information-technology-fundamentals.png",
-    assetType: "image",
-  },
-  {
-    id: "linkedin-genai",
-    name: "What Is Generative AI?",
-    issuer: "LinkedIn Learning",
-    category: "AI & Professional",
-    date: "Jan 2025 · 1.60 CPE",
-    credentialId: "801abcebac50",
-    assetPath: "/certificates/Linked In/CertificateOfCompletion_What Is Generative AI.pdf",
-    assetType: "pdf",
-  },
-  {
     id: "ibm-project-management",
     name: "Project Management Fundamentals",
     issuer: "IBM SkillsBuild",
-    category: "AI & Professional",
+    category: "Soft Skills",
     date: "May 2026",
     credentialId: "FtLnM1PO",
     verifyUrl: "https://www.credly.com/go/FtLnM1PO",
@@ -773,7 +718,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     id: "ibm-digital-world",
     name: "Working in a Digital World: Professional Skills",
     issuer: "IBM SkillsBuild",
-    category: "AI & Professional",
+    category: "Soft Skills",
     date: "Jan 2026",
     credentialId: "6200198b-47da",
     verifyUrl: "https://www.credly.com/badges/6200198b-47da-4669-9227-6bf59f117d4d",
@@ -781,62 +726,64 @@ export const CERTIFICATIONS: CertificationItem[] = [
     assetType: "pdf",
   },
   {
-    id: "linkedin-cyber-terminology",
-    name: "Cybersecurity Awareness: Cybersecurity Terminology",
-    issuer: "LinkedIn Learning",
-    category: "Security",
-    date: "Jan 2025 · PMI & NASBA",
-    credentialId: "bf8937f390ab",
-    assetPath:
-      "/certificates/Linked In/CertificateOfCompletion_Cybersecurity Awareness Cybersecurity Terminology.pdf",
-    assetType: "pdf",
-  },
-  {
-    id: "ibm-interview-essentials",
-    name: "Interview Essentials",
-    issuer: "IBM SkillsBuild",
-    category: "AI & Professional",
-    date: "Jun 2026",
-    credentialId: "PLAN-5CB0A3E2A678",
-    assetPath: "/certificates/IMB CERTIFICATES/interview/Completion Certificate _ SkillsBuild.pdf",
-    assetType: "pdf",
-  },
-  {
     id: "linkedin-emotional-intelligence",
     name: "Developing Your Emotional Intelligence",
     issuer: "LinkedIn Learning",
-    category: "AI & Professional",
+    category: "Soft Skills",
     date: "Jan 2025 · 0.50 PDU",
     credentialId: "ef6810a0eee2",
     assetPath:
       "/certificates/Linked In/CertificateOfCompletion_Developing Your Emotional Intelligence.pdf",
     assetType: "pdf",
   },
+]
+
+export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    id: "edraak-cybersecurity-basics",
-    name: "Cyber Security Basics & Introduction to Cyber Security",
-    issuer: "Edraak (إدراك)",
-    category: "Security",
-    date: "Jan 2025 · EN & AR",
-    assetPath: "/certificates/edrak/cybersecurity basics.pdf",
-    assetType: "pdf",
+    id: "miu-cs",
+    type: "education",
+    period: "Freshman · Present",
+    title: "B.Sc. in Computer Science (Freshman)",
+    organization: "Misr International University (MIU)",
+    location: "Cairo, Egypt",
+    summary:
+      "Undergraduate specialization in Cybersecurity & Network Security. Combining rigorous computer science fundamentals (C++ OOP, data structures, algorithms, digital logic, databases) with enterprise networking via Cisco Networking Academy at MIU.",
+    highlights: [
+      "Architected a 5,000+ user multi-building campus network topology with VLANs, OSPF, and redundancy",
+      "Built full-stack university platforms (MIU QuickBit, PopStream) and multi-model ML churn pipelines",
+    ],
+    tags: ["Cybersecurity Specialization", "Cisco Academy @ MIU", "Systems & AI", "Freshman"],
+  },
+  {
+    id: "self-directed-sec-cloud",
+    type: "trajectory",
+    period: "2024 – Present",
+    title: "Independent Security, Cloud & Full-Stack Engineering",
+    organization: "Hands-On Labs, Open-Source & Industry Credentials",
+    location: "Obour City, Cairo, Egypt",
+    summary: `Intensive self-directed engineering across offensive/defensive security, Red Hat & Ubuntu server hardening, AWS cloud architecture & security, Fortinet FortiOS administration, Kubernetes security, and design-engineered web applications — validated by ${CERTIFICATIONS.length} verified certificates across ${VERIFIED_ISSUERS.length} issuers.`,
+    highlights: [
+      "Completed AWS Academy Cloud Architecting (60 hrs) & Cloud Security Foundations (20 hrs), plus Red Hat RH124 Ver. 10 (40 hrs)",
+      "Earned Cisco Network Security, Fortinet FortiOS 7.6 Administrator, ISC2 CC Certified in Cybersecurity (all 5 domains), Cisco Ethical Hacker, CCNA Intro, Google Cybersecurity, and OPSWAT ICIP",
+    ],
+    tags: ["SecOps & Pentesting", "AWS & Red Hat", "Fortinet & Kubernetes", "Design Engineering"],
   },
 ]
 
 export const VERIFIED_METRICS = [
   {
-    value: 13,
+    value: FEATURED_PROJECTS.length + ADDITIONAL_PROJECTS.length,
     suffix: "+",
     label: "Engineered Projects",
     description:
       "Verified systems spanning AI/ML classification, voice detection, Linux server infrastructure, campus networking, and full-stack platforms.",
   },
   {
-    value: 21,
+    value: CERTIFICATIONS.length,
     suffix: "",
     label: "Verified Certifications",
     description:
-      "Independently verifiable credentials across Cisco, ISC2, AWS Academy, Red Hat, IBM SkillsBuild, Google, OPSWAT, and Huawei ICT Academy.",
+      "Independently verifiable credentials across Cisco, ISC2, AWS Academy, Fortinet, Red Hat, IBM SkillsBuild, Google, OPSWAT, and Huawei ICT Academy.",
   },
   {
     value: 5000,

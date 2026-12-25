@@ -29,7 +29,7 @@ const FILTER_CATEGORIES: CertFilter[] = [
   "Security",
   "Cloud & Linux",
   "Networking",
-  "AI & Professional",
+  "Soft Skills",
 ]
 
 export default function CertificationsSection() {
@@ -79,7 +79,7 @@ export default function CertificationsSection() {
       Security: 0,
       "Cloud & Linux": 0,
       Networking: 0,
-      "AI & Professional": 0,
+      "Soft Skills": 0,
     }
     for (const cert of CERTIFICATIONS) {
       counts[cert.category] += 1
